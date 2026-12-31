@@ -1,5 +1,4 @@
 $fontSizeIcon: 24px;
-$sizeButtonMeridian: 36px;
 
 .ngx-mat-timepicker {
   font-size: 13px;
@@ -14,19 +13,6 @@ $sizeButtonMeridian: 36px;
             &.ngx-mat-timepicker-spacer {
               font-weight: bold;
             }
-            &.ngx-mat-timepicker-meridian {
-              .mat-button {
-                min-width: 64px;
-                line-height: $sizeButtonMeridian;
-                border-radius: 4px;
-                min-width: 0;
-                border-radius: 50%;
-                width: $sizeButtonMeridian;
-                height: $sizeButtonMeridian;
-                padding: 0;
-                flex-shrink: 0;
-              }
-            }
 
             .mat-icon-button {
               height: $fontSizeIcon;
@@ -36,10 +22,29 @@ $sizeButtonMeridian: 36px;
                 font-size: $fontSizeIcon;
               }
             }
+            // The markup and styles of the legacy Material input (16.2), without the label and
+            // underline that never showed here.
             .mat-form-field {
+              display: inline-block;
+              position: relative;
               width: 20px;
               max-width: 20px;
               text-align: center;
+            }
+            .mat-input-element {
+              font: inherit;
+              background: transparent;
+              color: currentColor;
+              border: none;
+              outline: none;
+              padding: 0;
+              margin: 0;
+              width: 100%;
+              max-width: 100%;
+              vertical-align: bottom;
+              text-align: inherit;
+              box-sizing: content-box;
+              appearance: none;
             }
           }
         }

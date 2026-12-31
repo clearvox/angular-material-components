@@ -1,85 +1,90 @@
 <form [formGroup]="form">
   <table class="ngx-mat-timepicker-table">
     <tbody class="ngx-mat-timepicker-tbody">
-      <tr *ngIf="showSpinners">
-        <td>
-          <button type="button" mat-icon-button aria-label="expand_less icon" (click)="change('hour', true)"
-            [disabled]="disabled">
-            <mat-icon>expand_less</mat-icon>
-          </button>
-        </td>
-        <td></td>
-        <td>
-          <button type="button" mat-icon-button aria-label="expand_less icon" (click)="change('minute', true)"
-            [disabled]="disabled || disableMinute">
-            <mat-icon>expand_less</mat-icon>
-          </button> </td>
-        <td></td>
-        <td *ngIf="showSeconds">
-          <button type="button" mat-icon-button aria-label="expand_less icon" (click)="change('second', true)"
-            [disabled]="disabled || disableMinute">
-            <mat-icon>expand_less</mat-icon>
-          </button>
-        </td>
-        <td *ngIf="enableMeridian" class="ngx-mat-timepicker-spacer"></td>
-        <td *ngIf="enableMeridian"></td>
-      </tr>
+      @if (showSpinners) {
+        <tr>
+          <td>
+            <button ngxMatButton round type="button" class="mat-icon-button" aria-label="expand_less icon"
+              (click)="change('hour', true)" [disabled]="disabled">
+              <mat-icon>expand_less</mat-icon>
+            </button>
+          </td>
+          <td></td>
+          <td>
+            <button ngxMatButton round type="button" class="mat-icon-button" aria-label="expand_less icon"
+              (click)="change('minute', true)" [disabled]="disabled || disableMinute">
+              <mat-icon>expand_less</mat-icon>
+            </button>
+          </td>
+          @if (showSeconds) {
+            <td></td>
+            <td>
+              <button ngxMatButton round type="button" class="mat-icon-button" aria-label="expand_less icon"
+                (click)="change('second', true)" [disabled]="disabled || disableMinute">
+                <mat-icon>expand_less</mat-icon>
+              </button>
+            </td>
+          }
+        </tr>
+      }
 
       <tr>
         <td>
-          <mat-form-field appearance="legacy">
-            <input type="text" matInput (input)="formatInput($any($event).target)" maxlength="2" formControlName="hour"
+          <div class="mat-form-field">
+            <input type="text" class="mat-input-element" maxlength="2" formControlName="hour" [attr.required]="''"
+              aria-required="true" [attr.aria-invalid]="_isInvalid('hour')" (input)="formatInput($any($event).target)"
               (keydown.ArrowUp)="change('hour', true); $event.preventDefault()"
               (keydown.ArrowDown)="change('hour', false); $event.preventDefault()" (blur)="change('hour')">
-          </mat-form-field>
+          </div>
         </td>
         <td class="ngx-mat-timepicker-spacer">&#58;</td>
         <td>
-          <mat-form-field appearance="legacy">
-            <input type="text" matInput (input)="formatInput($any($event).target)" maxlength="2"
-              formControlName="minute" (keydown.ArrowUp)="change('minute', true); $event.preventDefault()"
+          <div class="mat-form-field">
+            <input type="text" class="mat-input-element" maxlength="2" formControlName="minute" [attr.required]="''"
+              aria-required="true" [attr.aria-invalid]="_isInvalid('minute')" (input)="formatInput($any($event).target)"
+              (keydown.ArrowUp)="change('minute', true); $event.preventDefault()"
               (keydown.ArrowDown)="change('minute', false); $event.preventDefault()" (blur)="change('minute')">
-          </mat-form-field>
+          </div>
         </td>
-        <td *ngIf="showSeconds" class="ngx-mat-timepicker-spacer">&#58;</td>
-        <td *ngIf="showSeconds">
-          <mat-form-field appearance="legacy">
-            <input type="text" matInput (input)="formatInput($any($event).target)" maxlength="2"
-              formControlName="second" (keydown.ArrowUp)="change('second', true); $event.preventDefault()"
-              (keydown.ArrowDown)="change('second', false); $event.preventDefault()" (blur)="change('second')">
-          </mat-form-field>
-        </td>
-
-        <td *ngIf="enableMeridian" class="ngx-mat-timepicker-spacer"></td>
-        <td *ngIf="enableMeridian" class="ngx-mat-timepicker-meridian">
-          <button mat-button (click)="toggleMeridian()" mat-stroked-button [color]="color" [disabled]="disabled">
-            {{meridian}}
-          </button>
-        </td>
+        @if (showSeconds) {
+          <td class="ngx-mat-timepicker-spacer">&#58;</td>
+          <td>
+            <div class="mat-form-field">
+              <input type="text" class="mat-input-element" maxlength="2" formControlName="second" [attr.required]="''"
+                aria-required="true" [attr.aria-invalid]="_isInvalid('second')" (input)="formatInput($any($event).target)"
+                (keydown.ArrowUp)="change('second', true); $event.preventDefault()"
+                (keydown.ArrowDown)="change('second', false); $event.preventDefault()" (blur)="change('second')">
+            </div>
+          </td>
+        }
       </tr>
 
-      <tr *ngIf="showSpinners">
-        <td>
-          <button type="button" mat-icon-button aria-label="expand_more icon" (click)="change('hour', false)"
-            [disabled]="disabled">
-            <mat-icon>expand_more</mat-icon>
-          </button> </td>
-        <td></td>
-        <td>
-          <button type="button" mat-icon-button aria-label="expand_more icon" (click)="change('minute', false)"
-            [disabled]="disabled || disableMinute">
-            <mat-icon>expand_more</mat-icon>
-          </button> </td>
-        <td *ngIf="showSeconds"></td>
-        <td *ngIf="showSeconds">
-          <button type="button" mat-icon-button aria-label="expand_more icon" (click)="change('second', false)"
-            [disabled]="disabled || disableMinute">
-            <mat-icon>expand_more</mat-icon>
-          </button>
-        </td>
-        <td *ngIf="enableMeridian" class="ngx-mat-timepicker-spacer"></td>
-        <td *ngIf="enableMeridian"></td>
-      </tr>
+      @if (showSpinners) {
+        <tr>
+          <td>
+            <button ngxMatButton round type="button" class="mat-icon-button" aria-label="expand_more icon"
+              (click)="change('hour', false)" [disabled]="disabled">
+              <mat-icon>expand_more</mat-icon>
+            </button>
+          </td>
+          <td></td>
+          <td>
+            <button ngxMatButton round type="button" class="mat-icon-button" aria-label="expand_more icon"
+              (click)="change('minute', false)" [disabled]="disabled || disableMinute">
+              <mat-icon>expand_more</mat-icon>
+            </button>
+          </td>
+          @if (showSeconds) {
+            <td></td>
+            <td>
+              <button ngxMatButton round type="button" class="mat-icon-button" aria-label="expand_more icon"
+                (click)="change('second', false)" [disabled]="disabled || disableMinute">
+                <mat-icon>expand_more</mat-icon>
+              </button>
+            </td>
+          }
+        </tr>
+      }
     </tbody>
   </table>
 </form>

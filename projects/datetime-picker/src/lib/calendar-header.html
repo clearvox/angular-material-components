@@ -1,6 +1,6 @@
 <div class="mat-calendar-header">
   <div class="mat-calendar-controls">
-    <button mat-button type="button" class="mat-calendar-period-button"
+    <button ngxMatButton type="button" class="mat-button mat-calendar-period-button"
             (click)="currentPeriodClicked()" [attr.aria-label]="periodButtonLabel"
             cdkAriaLive="polite">
       {{periodButtonText}}
@@ -12,12 +12,12 @@
 
     <ng-content></ng-content>
 
-    <button mat-icon-button type="button" class="mat-calendar-previous-button"
+    <button ngxMatButton round type="button" class="mat-icon-button mat-calendar-previous-button"
             [disabled]="!previousEnabled()" (click)="previousClicked()"
             [attr.aria-label]="prevButtonLabel">
     </button>
 
-    <button mat-icon-button type="button" class="mat-calendar-next-button"
+    <button ngxMatButton round type="button" class="mat-icon-button mat-calendar-next-button"
             [disabled]="!nextEnabled()" (click)="nextClicked()"
             [attr.aria-label]="nextButtonLabel">
     </button>

@@ -46,6 +46,7 @@ import { createMissingDateImplError } from './utils/date-utils';
  * @docs-private
  */
 @Component({
+  standalone: false,
   selector: 'ngx-mat-year-view',
   templateUrl: 'year-view.html',
   exportAs: 'ngxMatYearView',

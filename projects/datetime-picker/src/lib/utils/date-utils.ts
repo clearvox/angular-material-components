@@ -4,13 +4,7 @@ export const LIMIT_TIMES = {
     minMinute: 0,
     maxMinute: 60,
     minSecond: 0,
-    maxSecond: 60,
-    meridian: 12
-}
-
-export const MERIDIANS = {
-    AM: 'AM',
-    PM: 'PM'
+    maxSecond: 60
 }
 
 export const DEFAULT_STEP = 1;

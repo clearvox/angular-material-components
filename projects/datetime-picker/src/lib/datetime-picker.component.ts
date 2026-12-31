@@ -12,11 +12,9 @@ import { ESCAPE, UP_ARROW } from '@angular/cdk/keycodes';
 import { Overlay, OverlayConfig, OverlayRef, PositionStrategy, ScrollStrategy } from '@angular/cdk/overlay';
 import { ComponentPortal, ComponentType, TemplatePortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ComponentRef, ContentChild, ElementRef, EventEmitter, Inject, Input, NgZone, OnDestroy, Optional, Output, TemplateRef, ViewChild, ViewContainerRef, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ComponentRef, ContentChild, EventEmitter, Inject, Input, NgZone, OnDestroy, Optional, Output, TemplateRef, ViewChild, ViewContainerRef, ViewEncapsulation } from '@angular/core';
 import { ValidationErrors } from '@angular/forms';
-import { CanColor, mixinColor, ThemePalette } from '@angular/material/core';
-import { MatCalendarCellCssClasses, matDatepickerAnimations, MAT_DATEPICKER_SCROLL_STRATEGY } from '@angular/material/datepicker';
-import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from '@angular/material/legacy-dialog';
+import { MatCalendarCellCssClasses, MAT_DATEPICKER_SCROLL_STRATEGY } from '@angular/material/datepicker';
 import { merge, Subject, Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { NgxMatCalendar } from './calendar';
@@ -28,41 +26,26 @@ import { createMissingDateImplError, DEFAULT_STEP } from './utils/date-utils';
 /** Used to generate a unique ID for each datepicker instance. */
 let datepickerUid = 0;
 
-// Boilerplate for applying mixins to MatDatepickerContent.
-/** @docs-private */
-const _MatDatetimepickerContentBase = mixinColor(
-  class {
-    constructor(public _elementRef: ElementRef) { }
-  },
-);
-
 /**
- * Component used as the content for the datepicker dialog and popup. We use this instead of using
+ * Component used as the content for the datepicker popup. We use this instead of using
  * NgxMatCalendar directly as the content so we can control the initial focus. This also gives us a
  * place to put additional features of the popup that are not part of the calendar itself in the
  * future. (e.g. confirmation buttons).
  * @docs-private
  */
 @Component({
+  standalone: false,
   selector: 'ngx-mat-datetime-content',
   templateUrl: 'datetime-content.component.html',
   styleUrls: ['datetime-content.component.scss'],
   host: {
     'class': 'mat-datepicker-content',
-    '[@transformPanel]': '"enter"',
-    '[class.mat-datepicker-content-touch]': 'datepicker.touchUi',
   },
-  animations: [
-    matDatepickerAnimations.transformPanel,
-    matDatepickerAnimations.fadeInCalendar,
-  ],
   exportAs: 'ngxMatDatetimeContent',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  inputs: ['color'],
 })
-export class NgxMatDatetimeContent<D> extends _MatDatetimepickerContentBase
-  implements AfterViewInit, CanColor {
+export class NgxMatDatetimeContent<D> implements AfterViewInit {
 
   /** Reference to the internal calendar component. */
   @ViewChild(NgxMatCalendar) _calendar: NgxMatCalendar<D>;
@@ -89,10 +72,7 @@ export class NgxMatDatetimeContent<D> extends _MatDatetimepickerContentBase
 
   _templateCustomIconPortal: TemplatePortal<any>;
 
-  constructor(elementRef: ElementRef, private cd: ChangeDetectorRef,
-    private _viewContainerRef: ViewContainerRef) {
-    super(elementRef);
-  }
+  constructor(private cd: ChangeDetectorRef, private _viewContainerRef: ViewContainerRef) { }
 
   ngAfterViewInit() {
     this._calendar.focusActiveCell();
@@ -111,15 +91,16 @@ export class NgxMatDatetimeContent<D> extends _MatDatetimepickerContentBase
 // TODO(mmalerba): We use a component instead of a directive here so the user can use implicit
 // template reference variables (e.g. #d vs #d="matDatepicker"). We can change this to a directive
 // if angular adds support for `exportAs: '$implicit'` on directives.
-/** Component responsible for managing the datepicker popup/dialog. */
+/** Component responsible for managing the datepicker popup. */
 @Component({
+  standalone: false,
   selector: 'ngx-mat-datetime-picker',
   template: '',
   exportAs: 'ngxMatDatetimePicker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
+export class NgxMatDatetimePicker<D> implements OnDestroy {
 
   private _scrollStrategy: () => ScrollStrategy;
 
@@ -143,38 +124,6 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
 
   /** The view that the calendar should start in. */
   @Input() startView: 'month' | 'year' | 'multi-year' = 'month';
-
-  /** Default Color palette to use on the datepicker's calendar. */
-  @Input()
-  get defaultColor(): ThemePalette {
-    return this._defaultColor;
-  }
-  set defaultColor(value: ThemePalette) {
-    this._defaultColor = value;
-  }
-  _defaultColor: ThemePalette = 'primary';
-
-  /** Color palette to use on the datepicker's calendar. */
-  @Input()
-  get color(): ThemePalette {
-    return this._color ||
-      (this.datepickerInput ? this.datepickerInput._getThemePalette() : 'primary');
-  }
-  set color(value: ThemePalette) {
-    this._color = value;
-  }
-  _color: ThemePalette;
-
-  /**
-   * Whether the calendar UI is in touch mode. In touch mode the calendar opens in a dialog rather
-   * than a popup and elements have more padding to allow for bigger touch targets.
-   */
-  @Input()
-  get touchUi(): boolean { return this._touchUi; }
-  set touchUi(value: boolean) {
-    this._touchUi = coerceBooleanProperty(value);
-  }
-  private _touchUi = false;
 
   @Input()
   get hideTime(): boolean { return this._hideTime; }
@@ -260,12 +209,6 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
   set stepSecond(value: number) { this._stepSecond = value; }
   public _stepSecond: number = DEFAULT_STEP;
 
-  /** Enable meridian */
-  @Input()
-  get enableMeridian(): boolean { return this._enableMeridian; }
-  set enableMeridian(value: boolean) { this._enableMeridian = value; }
-  public _enableMeridian: boolean = false;
-
   /** disable minute */
   @Input()
   get disableMinute(): boolean { return this._disableMinute; }
@@ -311,9 +254,6 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
   /** A reference to the overlay when the calendar is opened as a popup. */
   _popupRef: OverlayRef;
 
-  /** A reference to the dialog when the calendar is opened as a dialog. */
-  private _dialogRef: MatDialogRef<NgxMatDatetimeContent<D>> | null;
-
   /** A portal containing the calendar for this datepicker. */
   private _calendarPortal: ComponentPortal<NgxMatDatetimeContent<D>>;
 
@@ -338,8 +278,7 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
   /** Raw value before  */
   private _rawValue: D;
 
-  constructor(private _dialog: MatDialog,
-    private _overlay: Overlay,
+  constructor(private _overlay: Overlay,
     private _ngZone: NgZone,
     private _viewContainerRef: ViewContainerRef,
     @Inject(MAT_DATEPICKER_SCROLL_STRATEGY) scrollStrategy: any,
@@ -442,7 +381,7 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
       this._focusedElementBeforeOpen = this._document.activeElement;
     }
 
-    this.touchUi ? this._openAsDialog() : this._openAsPopup();
+    this._openAsPopup();
     this._opened = true;
     this.openedStream.emit();
   }
@@ -454,10 +393,6 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
     }
     if (this._popupRef && this._popupRef.hasAttached()) {
       this._popupRef.detach();
-    }
-    if (this._dialogRef) {
-      this._dialogRef.close();
-      this._dialogRef = null;
     }
     if (this._calendarPortal && this._calendarPortal.isAttached) {
       this._calendarPortal.detach();
@@ -487,28 +422,6 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
     }
   }
 
-  /** Open the calendar as a dialog. */
-  private _openAsDialog(): void {
-    // Usually this would be handled by `open` which ensures that we can only have one overlay
-    // open at a time, however since we reset the variables in async handlers some overlays
-    // may slip through if the user opens and closes multiple times in quick succession (e.g.
-    // by holding down the enter key).
-    if (this._dialogRef) {
-      this._dialogRef.close();
-    }
-
-    this._dialogRef = this._dialog.open<NgxMatDatetimeContent<D>>(NgxMatDatetimeContent, {
-      direction: this._dir ? this._dir.value : 'ltr',
-      viewContainerRef: this._viewContainerRef,
-      panelClass: 'mat-datepicker-dialog',
-      hasBackdrop: this._hasBackdrop
-    });
-
-    this._dialogRef.afterClosed().subscribe(() => this.close());
-    this._dialogRef.componentInstance.datepicker = this;
-    this._setColor();
-  }
-
   /** Open the calendar as a popup. */
   private _openAsPopup(): void {
     if (!this._calendarPortal) {
@@ -523,7 +436,6 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
     if (!this._popupRef.hasAttached()) {
       this._popupComponentRef = this._popupRef.attach(this._calendarPortal);
       this._popupComponentRef.instance.datepicker = this;
-      this._setColor();
 
       // Update the position once the calendar has rendered.
       this._ngZone.onStable.asObservable().pipe(take(1)).subscribe(() => {
@@ -606,17 +518,6 @@ export class NgxMatDatetimePicker<D> implements OnDestroy, CanColor {
    */
   private _getValidDateOrNull(obj: any): D | null {
     return (this._dateAdapter.isDateInstance(obj) && this._dateAdapter.isValid(obj)) ? obj : null;
-  }
-
-  /** Passes the current theme color along to the calendar overlay. */
-  private _setColor(): void {
-    const color = this.color;
-    if (this._popupComponentRef) {
-      this._popupComponentRef.instance.color = color;
-    }
-    if (this._dialogRef) {
-      this._dialogRef.componentInstance.color = color;
-    }
   }
 
 }

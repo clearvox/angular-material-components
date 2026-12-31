@@ -51,6 +51,7 @@ export interface NgxMatCalendarUserEvent<D> {
  * @docs-private
  */
 @Component({
+  standalone: false,
   selector: '[ngx-mat-calendar-body]',
   templateUrl: 'calendar-body.html',
   styleUrls: ['calendar-body.scss'],

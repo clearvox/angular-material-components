@@ -25,6 +25,7 @@ export type MatCalendarView = 'month' | 'year' | 'multi-year';
 
 /** Default header for NgxMatCalendar */
 @Component({
+  standalone: false,
   selector: 'ngx-mat-calendar-header',
   templateUrl: 'calendar-header.html',
   exportAs: 'ngxMatCalendarHeader',
@@ -148,6 +149,7 @@ export class NgxMatCalendarHeader<D> {
  * @docs-private
  */
 @Component({
+  standalone: false,
   selector: 'ngx-mat-calendar',
   templateUrl: 'calendar.html',
   styleUrls: ['calendar.scss'],

@@ -9,9 +9,8 @@
 import { DOWN_ARROW } from '@angular/cdk/keycodes';
 import { Directive, ElementRef, EventEmitter, forwardRef, Inject, Input, OnDestroy, Optional, Output } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator, ValidatorFn, Validators } from '@angular/forms';
-import { ThemePalette } from '@angular/material/core';
-import { MatLegacyFormField as MatFormField } from '@angular/material/legacy-form-field';
-import { MAT_LEGACY_INPUT_VALUE_ACCESSOR as MAT_INPUT_VALUE_ACCESSOR } from '@angular/material/legacy-input';
+import { MatFormField } from '@angular/material/form-field';
+import { MAT_INPUT_VALUE_ACCESSOR } from '@angular/material/input';
 import { Subscription } from 'rxjs';
 import { NgxMatDateAdapter } from './core/date-adapter';
 import { NgxMatDateFormats, NGX_MAT_DATE_FORMATS } from './core/date-formats';
@@ -54,6 +53,7 @@ export class MatDatetimePickerInputEvent<D> {
 
 /** Directive used to connect an input to a matDatetimePicker. */
 @Directive({
+    standalone: false,
     selector: 'input[ngxMatDatetimePicker]',
     providers: [
         MAT_DATEPICKER_VALUE_ACCESSOR,
@@ -323,11 +323,6 @@ export class NgxMatDatetimeInput<D> implements ControlValueAccessor, OnDestroy, 
 
     _onChange() {
         this.dateChange.emit(new MatDatetimePickerInputEvent(this, this._elementRef.nativeElement));
-    }
-
-    /** Returns the palette used by the input's form field, if any. */
-    _getThemePalette(): ThemePalette {
-        return this._formField ? this._formField.color : undefined;
     }
 
     /** Handles blur events on the input. */
